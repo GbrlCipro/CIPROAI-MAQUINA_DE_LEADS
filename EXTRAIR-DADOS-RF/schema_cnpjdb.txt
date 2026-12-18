@@ -1,0 +1,92 @@
+CREATE TABLE estabelecimento (
+        cnpj_basico TEXT, cnpj_ordem TEXT, cnpj_dv TEXT, identificador_matriz_filial TEXT,
+        nome_fantasia TEXT, situacao_cadastral TEXT, data_situacao_cadastral TEXT,
+        motivo_situacao_cadastral TEXT, nome_cidade_exterior TEXT, pais TEXT,
+        data_inicio_atividade TEXT, cnae_fiscal_principal TEXT, cnae_fiscal_secundaria TEXT,
+        tipo_logradouro TEXT, logradouro TEXT, numero TEXT, complemento TEXT,
+        bairro TEXT, cep TEXT, uf TEXT, municipio TEXT, ddd_1 TEXT, telefone_1 TEXT,
+        ddd_2 TEXT, telefone_2 TEXT, ddd_fax TEXT, fax TEXT, correio_eletronico TEXT,
+        situacao_especial TEXT, data_situacao_especial TEXT, cnpj TEXT
+    );
+
+CREATE TABLE empresa (
+        cnpj_basico TEXT, razao_social TEXT, natureza_juridica TEXT,
+        qualificacao_responsavel TEXT, capital_social TEXT, porte_empresa TEXT,
+        ente_federativo_responsavel TEXT
+    );
+
+CREATE TABLE socios (
+        cnpj_basico TEXT, identificador_socio TEXT, nome_socio TEXT,
+        cnpj_cpf_socio TEXT, qualificacao_socio TEXT
+    , data_entrada_sociedade TEXT, pais TEXT, representante_legal TEXT, nome_representante TEXT, qualificacao_representante_legal TEXT, faixa_etaria TEXT);
+
+CREATE TABLE simples (
+        cnpj_basico TEXT, opcao_simples TEXT, data_opcao_simples TEXT,
+        data_exclusao_simples TEXT, opcao_mei TEXT, data_opcao_mei TEXT,
+        data_exclusao_mei TEXT
+    );
+
+CREATE TABLE paises (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE TABLE municipios (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE TABLE naturezas (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE TABLE qualificacoes (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE TABLE motivos (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE TABLE cnaes (
+        codigo TEXT, descricao TEXT
+    );
+
+CREATE INDEX idx_est_cnpj ON estabelecimento(cnpj);
+
+CREATE INDEX idx_est_basico ON estabelecimento(cnpj_basico);
+
+CREATE INDEX idx_emp_basico ON empresa(cnpj_basico);
+
+CREATE INDEX idx_soc_basico ON socios(cnpj_basico);
+
+CREATE INDEX idx_sim_basico ON simples(cnpj_basico);
+
+CREATE TABLE sqlite_stat1(tbl,idx,stat);
+
+CREATE UNIQUE INDEX idx_naturezas_codigo
+ON naturezas(codigo);
+
+CREATE UNIQUE INDEX idx_municipios_codigo
+ON municipios(codigo);
+
+CREATE UNIQUE INDEX idx_motivos_codigo
+ON motivos(codigo);
+
+CREATE UNIQUE INDEX idx_cnaes_codigo
+ON cnaes(codigo);
+
+CREATE UNIQUE INDEX idx_simples_cnpj_basico
+        ON simples(cnpj_basico);
+
+CREATE UNIQUE INDEX idx_socios_registro_unico
+        ON socios (cnpj_basico, identificador_socio, nome_socio, cnpj_cpf_socio, qualificacao_socio, data_entrada_sociedade, pais, representante_legal, nome_representante, qualificacao_representante_legal, faixa_etaria)
+    ;
+
+CREATE UNIQUE INDEX idx_empresa_cnpj_basico
+        ON empresa(cnpj_basico);
+
+CREATE UNIQUE INDEX idx_estabelecimento_cnpj_completo
+            ON estabelecimento(cnpj_basico, cnpj_ordem, cnpj_dv);
+
+CREATE UNIQUE INDEX idx_paises_codigo ON paises(codigo);
+
+CREATE UNIQUE INDEX idx_qualificacoes_codigo ON qualificacoes(codigo);

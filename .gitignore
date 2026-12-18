@@ -1,0 +1,62 @@
+# ==========================================================
+# 1. PYTHON, JUPYTER E AMBIENTE VIRTUAL
+# ==========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.ipynb_checkpoints/
+
+# ==========================================================
+# 2. BANCOS DE DADOS E ARQUIVOS PESADOS (RECEITA FEDERAL)
+# ==========================================================
+# Ignora o banco SQLite (cnpj.db), arquivos temporários WAL/SHM e projetos do DB Browser
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqbpro
+
+# Ignora downloads brutos, arquivos extraídos e estados de carga da RF
+EXTRAIR-DADOS-RF/BASES DE DADOS/
+EXTRAIR-DADOS-RF/DOWNLOAD-CARGA-AUTOMATICA/BASES DE DADOS/
+*.zip
+*.ESTABELE*
+*.EMPRE*
+*.SOCIO*
+*.SIMPLES*
+
+# ==========================================================
+# 3. DADOS SENSÍVEIS, LEADS E RELATÓRIOS (LGPD / PRIVACIDADE)
+# ==========================================================
+# Impede que listas de leads (CNPJs/telefones) e históricos de disparo subam pro Git
+DISPARADOR_WHATSAPP/dados/*.csv
+DISPARADOR_WHATSAPP/dados/*.xlsx
+DISPARADOR_WHATSAPP/relatorios/*.csv
+DISPARADOR_WHATSAPP/relatorios/*.xlsx
+
+# Mantém as pastas vazias no repositório (caso queira criar arquivos .gitkeep dentro delas)
+!DISPARADOR_WHATSAPP/dados/.gitkeep
+!DISPARADOR_WHATSAPP/relatorios/.gitkeep
+
+# ==========================================================
+# 4. LOGS, ESTADO LOCAL E RASCUNHOS
+# ==========================================================
+*.log
+estado_cargas.json
+* - Copia.*
+
+# ==========================================================
+# 5. SISTEMA OPERACIONAL E EDITORES
+# ==========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

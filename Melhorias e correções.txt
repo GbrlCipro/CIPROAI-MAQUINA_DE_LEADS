@@ -1,0 +1,10 @@
+
+CORREÇÕES
+
+- Atualizar o repositorio do github com a nova estrutura
+
+- Corrigir o foco da janela ao disparar a mensagem
+
+MELHORIAS
+
+- Adicionar um acompanhamento da quantidade de envios, incluindo um contador no estilo "1/100, 2/100" mostrando qual é numero do lead atual e qual o total de leads para o envio
